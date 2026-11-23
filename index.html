@@ -114,6 +114,7 @@ select{width:100%;height:44px;border-radius:4px;background:#101114;color:var(--t
 .setlbl .clock{display:block;font-size:.85em;letter-spacing:.08em;margin-top:2px;opacity:.85}
 .setlbl{font-family:var(--num);letter-spacing:.14em;font-size:clamp(14px,3vmin,20px);color:var(--sub);text-align:center;line-height:1.2}
 .setlbl b{display:block;color:var(--text);font-size:1.5em;font-weight:400}
+.setlbl .srvside{display:block;font-family:var(--jp);font-weight:700;font-size:.95em;letter-spacing:.04em;color:var(--text);margin-top:3px}
 .setcards{display:flex;gap:4px}
 .setcards .flip{width:clamp(38px,6.6vw,62px);height:clamp(56px,13vh,90px);font-size:clamp(46px,11vh,78px);border-radius:4px}
 .arrow{width:100%;display:flex;flex-direction:column;align-items:center;color:var(--yellow);gap:2px}
@@ -628,7 +629,7 @@ function draw(changed){
     to.innerHTML=`<span class="jp">タイム</span>${state.to[ti]}/${c.timeouts}`;to.classList.toggle('full',state.to[ti]>=c.timeouts)});
   setFlip($('#sc0'),won[order[0]]);setFlip($('#sc1'),won[order[1]]);
   const n=state.sets.length+1;
-  $('#setlbl').innerHTML=state.done?'<b>FINAL</b>試合終了':`<b>GAME ${n}</b>${isFinalSet()?'最終・':''}${setTarget()}点${state.started?`<span class="clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="14" r="8"/><path d="M12 14V10M10 2h4M12 2v4"/></svg><span id="clock">${dur(Date.now()-state.started)}</span></span>`:'<button class="gostart" data-act="go"><span class="rec"></span>試合開始</button>'}`;
+  $('#setlbl').innerHTML=state.done?'<b>FINAL</b>試合終了':`<b>GAME ${n}</b>${isFinalSet()?'最終・':''}${setTarget()}点<span class="srvside">${state.score[state.serve]%2===0?'右':'左'}からサーブ</span>${state.started?`<span class="clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="14" r="8"/><path d="M12 14V10M10 2h4M12 2v4"/></svg><span id="clock">${dur(Date.now()-state.started)}</span></span>`:'<button class="gostart" data-act="go"><span class="rec"></span>試合開始</button>'}`;
   $$('.plate').forEach(pl=>{const ti=order[+pl.dataset.pos];pl.querySelector('.tn').textContent=c.teams[ti].name;
     pl.querySelector('.past').innerHTML=state.sets.map(x=>`<i class="${x.w===ti?'w':''}">${ti?x.b:x.a}</i>`).join('')});
   $('#sign').classList.toggle('off',state.done);
