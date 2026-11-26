@@ -424,14 +424,20 @@ html[data-theme=dark] #board .chalk{border-bottom-color:#0d1f18}
     <p>サーブを打つ人は、自分の点が0か偶数なら右から、奇数なら左から打ちます。</p>
   </div>
   <div class="panel help">
-    <h4>21点・2ゲーム先取</h4>
-    <p>ふつうの試合は、1ゲーム21点で、先に2ゲーム取ったほうの勝ちです。</p>
+    <h4>21点・2ゲーム先取（これまでの形）</h4>
+    <p>1ゲーム21点で、先に2ゲーム取ったほうの勝ちです。</p>
     <p>20-20になったら、2点差がつくまで続きます。29-29になったら、先に30点を取ったほうがそのゲームを取ります。</p>
+  </div>
+  <div class="panel help">
+    <h4>15点・2ゲーム先取（新しい形）</h4>
+    <p>世界バドミントン連盟の決まりが、2027年1月4日から1ゲーム15点に変わります。国内の大会は、2026年から順に切り替わっています。</p>
+    <p>14-14になったら、2点差がつくまで続きます。20-20になったら、先に21点を取ったほうがそのゲームを取ります。</p>
+    <p>どちらの形で行うかは、大会の要項で確かめてください。設定の画面で選べます。</p>
   </div>
   <div class="panel help">
     <h4>エンドの入れ替え</h4>
     <p>ゲームが終わると、両方がエンド（コートの側）を入れ替えます。このアプリは、次のゲームで左右を自動で入れ替えます。得点板の左右を動かさないときは、設定の「ゲームが変わったら左右を入れ替える」を切ってください。</p>
-    <p>3ゲーム目は、どちらかが11点になったところで入れ替えます。その点になったら、アプリがお知らせします。</p>
+    <p>3ゲーム目は、21点の形ならどちらかが11点、15点の形なら8点になったところで入れ替えます。その点になったら、アプリがお知らせします。</p>
     <p>途中で入れ替えたいときは「コート」を押すと、左右が入れ替わります。</p>
   </div>
   <div class="panel help">
@@ -456,10 +462,10 @@ html[data-theme=dark] #board .chalk{border-bottom-color:#0d1f18}
 'use strict';
 // 人数ごとの最初の値。大会の要項で違うときは、画面で変えられる
 const FORMATS={
-  six:{label:'21点（公式）',points:21,finalPoints:21,setsToWin:2,deuce:true,cap:30,timeouts:0,note:'21点・2ゲーム先取。20-20からは2点差、30点で打ち切り'},
+  six:{label:'21点 3ゲーム',points:21,finalPoints:21,setsToWin:2,deuce:true,cap:30,timeouts:0,note:'21点・2ゲーム先取。20-20からは2点差、30点で打ち切り。これまでの公式の形です'},
+  new15:{label:'15点 3ゲーム',points:15,finalPoints:15,setsToWin:2,deuce:true,cap:21,timeouts:0,note:'15点・2ゲーム先取。14-14からは2点差、21点で打ち切り。2027年1月からの新しい公式の形です（国内の大会は2026年から順に切り替わります）'},
   nine:{label:'21点 1ゲーム',points:21,finalPoints:21,setsToWin:1,deuce:true,cap:30,timeouts:0,note:'21点の1ゲームだけ。30点で打ち切り'},
-  kids:{label:'15点',points:15,finalPoints:15,setsToWin:1,deuce:true,cap:21,timeouts:0,note:'15点の1ゲームだけ。練習や人数の多い日に'},
-  soft:{label:'11点',points:11,finalPoints:11,setsToWin:1,deuce:true,cap:15,timeouts:0,note:'11点の1ゲームだけ。短く回したいときに'}
+  kids:{label:'15点 1ゲーム',points:15,finalPoints:15,setsToWin:1,deuce:true,cap:21,timeouts:0,note:'15点の1ゲームだけ。21点で打ち切り。練習や人数の多い日に'}
 };
 const KEY_CUSTOM='bd.custom.v1';
 const customs=()=>load(KEY_CUSTOM,[]).filter(c=>!COLORS.includes(c)).slice(0,2);
